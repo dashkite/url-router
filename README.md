@@ -1,6 +1,6 @@
 # Panda Router
 
-Match and destructure URLs based on RFC 6570 for URL templates:
+Match and destructure URLs templates:
 
 ```coffee
 import {Router} from "panda-router"
@@ -12,7 +12,7 @@ router.add
   data: pages.view
 
 router.add
-  template: "/blog/posts/{key}{?token}"
+  template: "/blog/posts/{key}?{token}"
   data: pages.edit
 
 match = router.match "/blog/posts/my-first-post?token=miukhuJIguMjq5rXZzslww"
@@ -26,10 +26,4 @@ assert.deepEqual match.bindings,
 
 ## Install
 
-`npm i -S panda-router`
-
-## Limitations
-
-- Does not parse all of RFC 6570. For example, the length specifier `:` is not implemented.
-
-- URL templates were not designed for destructuring, but rather expansion. Consequently, it's possible to define templates whose destructuring is not well-defined.
+`npm i @dashkite/router`
