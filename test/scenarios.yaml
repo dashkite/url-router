@@ -1,0 +1,47 @@
+routes:
+
+  - template: /foo/bar
+    data: ~
+
+  - template: /foo/{bar}
+    data: A
+
+  - template: /{foo}/{bar}
+    data: B
+
+  - template: /abc/def?{baz}
+    data: C
+
+  - template: /{foo}/{bar}?{baz}&{bug}
+    data: D
+
+pass:
+
+  - url: /abc/def
+    data: B
+    bindings:
+      foo: abc
+      bar: def
+
+  - url: /abc/def?baz=123
+    data: C
+    bindings:
+      baz: "123"
+
+  - url: /abc/def?baz=123+456
+    data: C
+    bindings:
+      baz: 123+456
+
+  - url: /abc/def?baz=123&bug=456
+    data: D
+    bindings:
+      foo: abc
+      bar: def
+      baz: "123"
+      bug: "456"
+
+fail:
+
+  - url: /abc?def=123
+

@@ -1,16 +1,32 @@
+import assert from "@dashkite/assert"
 import { test} from "@dashkite/amen"
 import print from "@dashkite/amen-console"
 
-import {testParser} from "./parse"
-import {testDestructure} from "./destructure"
-import {testRouter} from "./router"
+import { Router } from "../src"
+import scenarios from "./scenarios"
 
 do ->
 
-  print await test "Panda Router", [
+  router = Router.create()
 
-    test "Template Parser", testParser test
-    test "Destructuring", testDestructure test
-    test "Router", testRouter test
+  for route in scenarios.routes
+    router.add route
+
+  print await test "@dashkite/router", [
+
+    test "pass", do ->
+      for scenario in scenarios.pass
+        test scenario.url, ->
+          match = router.match scenario.url
+          assert.equal true, match?
+          assert.equal match.data, scenario.data
+          assert.deepEqual match.bindings, scenario.bindings
+
+    test "fail", do ->
+      for scenario in scenarios.fail
+        test scenario.url, ->
+          match = router.match scenario.url
+          assert.equal false, match?
+
 
   ]
