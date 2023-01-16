@@ -28,14 +28,15 @@
     "test": "genie test"
   },
   "dependencies": {
+    "@dashkite/assert": "^0.1.4",
     "@dashkite/joy": "^0.3.16",
     "@dashkite/url-codex": "file:../url-codex"
   },
   "devDependencies": {
-    "@dashkite/amen": "^0.1.2",
-    "@dashkite/amen-console": "^0.0.1",
+    "@dashkite/amen": "^0.2.0",
+    "@dashkite/amen-console": "^0.0.2",
     "@dashkite/genie": "^0.5.11",
-    "@dashkite/genie-presets": "file:../genie-presets",
+    "@dashkite/genie-presets": "^0.6.0",
     "@dashkite/sky-presets": "file:../sky-presets"
   }
 }
