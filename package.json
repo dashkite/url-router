@@ -25,7 +25,8 @@
     "build/node/src"
   ],
   "scripts": {
-    "test": "genie test"
+    "test": "genie test",
+    "build": "genie build"
   },
   "dependencies": {
     "@dashkite/assert": "^0.1.4",
