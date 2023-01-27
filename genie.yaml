@@ -21,4 +21,4 @@ presets:
             - "{src,test}/**/*.yaml"
       browser: *yaml
 
-sky: {}
+modules: {}
