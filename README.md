@@ -1,9 +1,9 @@
-# Panda Router
+# URL Router
 
 Match and destructure URLs templates:
 
 ```coffee
-import {Router} from "panda-router"
+import { Router } from "@dashkite/url-router"
 
 router = Router.create()
 
@@ -26,4 +26,4 @@ assert.deepEqual match.bindings,
 
 ## Install
 
-`npm i @dashkite/router`
+`npm i @dashkite/url-router`
