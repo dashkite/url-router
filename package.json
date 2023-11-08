@@ -29,16 +29,15 @@
     "build": "genie build"
   },
   "dependencies": {
-    "@dashkite/assert": "^0.1.4",
     "@dashkite/joy": "^0.3.16",
     "@dashkite/url-codex": "link:../url-codex"
   },
   "devDependencies": {
     "@dashkite/amen": "^0.2.0",
     "@dashkite/amen-console": "^0.0.2",
+    "@dashkite/assert": "^0.1.4",
     "@dashkite/genie": "link:../genie",
     "@dashkite/genie-coffee": "link:../genie-coffee",
-    "@dashkite/genie-coffee-watch": "link:../genie-coffee-watch",
     "@dashkite/genie-modules": "link:../genie-modules",
     "@dashkite/genie-yaml": "link:../genie-yaml"
   }
