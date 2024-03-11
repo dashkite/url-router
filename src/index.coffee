@@ -1,5 +1,14 @@
 import { match } from "@dashkite/url-codex"
 
+Assert =
+
+  available: ( router, route ) ->
+    if router.exists route
+      throw new Error "url-router:
+        route with template
+        [ #{ route.template } ]
+        already exists"
+
 class Route
 
   @create: ( description ) -> new Route description
@@ -12,9 +21,19 @@ class Router
 
   constructor: -> @routes = []
 
-  append: ( route ) -> @routes.push Route.create route
+  find: ( route ) ->
+    @routes.find ({ template }) -> 
+      template == route.template
 
-  prepend: ( route ) -> @routes.unshift Route.create route
+  exists: ( route ) -> ( @find route )?
+
+  append: ( route ) -> 
+    Assert.available @, route
+    @routes.push Route.create route
+
+  prepend: ( route ) -> 
+    Assert.available @, route
+    @routes.unshift Route.create route
   
   # convenience / backward compatibility
   add: ( route ) -> @append route
