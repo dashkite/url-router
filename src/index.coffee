@@ -11,13 +11,14 @@ Assert =
 
 class Route
 
-  @create: ( description ) -> new Route description
+  @make: ( description ) -> new Route description
 
   constructor: ({ @template, @data }) ->
 
 class Router
 
   @create: -> new Router
+  @make: -> new Router
 
   constructor: -> @routes = []
 
@@ -29,19 +30,19 @@ class Router
 
   append: ( route ) -> 
     Assert.available @, route
-    @routes.push Route.create route
+    @routes.push Route.make route
 
   prepend: ( route ) -> 
     Assert.available @, route
-    @routes.unshift Route.create route
+    @routes.unshift Route.make route
   
   # convenience / backward compatibility
   add: ( route ) -> @append route
 
   match: ( url ) ->
     for { template, data } in @routes
-      if (bindings = match template, url)?
-        return { data, bindings }
+      if ( bindings = match template, url )?
+        return { template, data, bindings }
     return undefined
 
 export { Router }
