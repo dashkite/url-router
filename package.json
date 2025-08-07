@@ -1,6 +1,6 @@
 {
   "name": "@dashkite/url-router",
-  "version": "0.9.8",
+  "version": "0.9.9",
   "description": "Match and destructure URLs based on URL templates",
   "keywords": [
     "router",
