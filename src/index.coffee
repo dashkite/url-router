@@ -23,19 +23,19 @@ class Router
   constructor: -> @routes = []
 
   find: ( route ) ->
-    @routes.find ({ template }) -> 
+    @routes.find ({ template }) ->
       template == route.template
 
   exists: ( route ) -> ( @find route )?
 
-  append: ( route ) -> 
+  append: ( route ) ->
     Assert.available @, route
     @routes.push Route.make route
 
-  prepend: ( route ) -> 
+  prepend: ( route ) ->
     Assert.available @, route
     @routes.unshift Route.make route
-  
+
   # convenience / backward compatibility
   add: ( route ) -> @append route
 
@@ -43,6 +43,6 @@ class Router
     for { template, data } in @routes
       if ( bindings = match template, url )?
         return { template, data, bindings }
-    return undefined
+    undefined
 
 export { Router }
